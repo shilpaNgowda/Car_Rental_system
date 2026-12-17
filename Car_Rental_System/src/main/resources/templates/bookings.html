@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Bookings</title>
+     <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css">
+    <style>
+        body {
+            background-color: #f5f5f5;
+        }
+        
+        .container {
+            margin-top: 20px;
+        }
+        
+        table {
+            border-collapse: collapse;
+            width: 100%;
+        }
+        
+        th, td {
+            border: 1px solid #ddd;
+            padding: 10px;
+            text-align: left;
+        }
+        
+        th {
+            background-color: #4CAF50;
+            color: #fff;
+        }
+        
+        .actions {
+            display: flex;
+            justify-content: space-between;
+        }
+      .action-btn {
+            margin-right: 10px;
+        }
+    </style>
+
+</head>
+<body>
+    <div class="container">
+        <h2>Bookings</h2>
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Car</th>
+                    <th>User</th>
+                    <th>Start Date</th>
+                    <th>End Date</th>
+                    <th>Status</th>
+                    <th>Total Price</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="booking : ${bookings}">
+                    <td th:text="${booking.id}"></td>
+                    <td th:text="${booking.car.name}"></td>
+                    <td th:text="${booking.user.firstName} + ' ' + ${booking.user.lastName}"></td>
+                    <td th:text="${booking.startDate}"></td>
+                    <td th:text="${booking.endDate}"></td>
+                    <td th:text="${booking.status}"></td>
+                    <td th:text="${booking.totalPrice}"></td>
+                                       <td>
+                         <a th:href="@{/bookings/{id}/update(id=${booking.id})}" class="btn btn-info action-btn">Update</a>
+                        <a th:href="@{/bookings/{id}/delete(id=${booking.id})}" class="btn btn-danger action-btn">Delete</a>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>
+
+
+

@@ -1,0 +1,169 @@
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Car Rental System</title>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css">
+    <style>
+    * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+    color: #333;
+    background-color: #f9f9f9;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 20px;
+    background-color: #fff;
+    border: 1px solid #ddd;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+/* Header Styles */
+
+.header {
+    background-color: pink;
+    color: #fff;
+    padding: 20px;
+    text-align: center;
+}
+    .header h1 {
+    font-size: 36px;
+    margin-bottom: 10px;
+       background-color: gray;
+}
+
+.header p {
+    font-size: 18px;
+}
+
+/* Hero Styles */
+
+.hero {
+    background-image: url('car-rental.jpg');
+    background-size: cover;
+    height: 500px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #fff;
+}
+
+.hero h2 {
+    font-size: 48px;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    font-size: 24px;
+}
+
+    .features {
+    padding: 40px;
+}
+
+.features h2 {
+    font-size: 36px;
+    margin-bottom: 20px;
+}
+
+.features ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.features li {
+    margin-bottom: 20px;
+}
+
+.features i {
+    font-size: 24px;
+    margin-right: 10px;
+}
+
+/* Call-to-Action Styles */
+
+.cta {
+    background-color: #333;
+    color: #fff;
+    padding: 20px;
+    text-align: center;
+}
+
+    .cta h2 {
+    font-size: 36px;
+    margin-bottom: 20px;
+}
+
+.cta button {
+    background-color: #555;
+    color: #fff;
+    border: none;
+    padding: 10px 20px;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+/* Footer Styles */
+
+.footer {
+    background-color: #333;
+    color: #fff;
+    padding: 20px;
+    text-align: center;
+}
+
+.footer p {
+    font-size: 18px;
+}
+    
+    
+    
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <nav class="navbar navbar-expand-lg navbar-light bg-light">
+                <a class="navbar-brand" th:text="${title}">Car Rental System</a>
+                <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                    <ul class="navbar-nav mr-auto">
+                        <li class="nav-item active">
+                            <a class="nav-link">Home <span class="sr-only">(current)</span></a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link">About</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link">Contact</a>
+                        </li>
+                    </ul>
+                </div>
+            </nav>
+        </header>
+        <div class="jumbotron">
+            <h1 class="display-4" th:text="${header}">Welcome to Car Rental System</h1>
+                    <img alt="hero" src="hero.jpg">
+                     <img alt="hero" src="herro.jpg">
+                      <img alt="hero" src="download.jpg">
+                    
+            <p class="lead" th:text="${subheader}">Rent your dream car today!</p>
+            <p class="lead">
+                <a class="btn btn-primary btn-lg" th:href="@{users/register}" role="button">Register Now</a>
+            </p>
+        </div>
+    </div>
+</body>
+</html>
+        

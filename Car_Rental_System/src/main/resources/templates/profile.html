@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Profile</title>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css">
+</head>
+<body>
+    <div class="container">
+        <h2>Profile</h2>
+        <p>First Name: <span th:text="${user.firstName}"></span></p>
+        <p>Last Name: <span th:text="${user.lastName}"></span></p>
+        <p>Email: <span th:text="${user.email}"></span></p>
+        <a th:href="@{/users/edit-profile}" class="btn btn-primary">Edit Profile</a>
+    </div>
+</body>
+</html>
